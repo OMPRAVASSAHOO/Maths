@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Equation Solver Pro</title>
+  <link rel="stylesheet" href="EquationSolver/css/style.css">
+  <link rel="stylesheet" href="EquationSolver/css/dark.css" id="darkStylesheet">
+  <link rel="stylesheet" href="EquationSolver/css/responsive.css">
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <!-- math.js (browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@11.8.0/dist/math.min.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="app-header glass">
+      <h1>Equation Solver Pro</h1>
+      <div class="header-actions">
+        <button id="btnSettings" title="Settings">⚙️</button>
+        <button id="btnHistory" title="History">🕘</button>
+        <button id="btnAbout" title="About">❓</button>
+        <button id="btnTheme" title="Toggle Theme">🌙</button>
+      </div>
+    </header>
+
+    <main class="main glass">
+      <section class="home" id="home">
+        <div class="cards">
+          <div class="card" id="cardLinear">
+            <h2>Linear Equation Solver</h2>
+            <p>Solve systems of linear equations with Gaussian elimination & matrix tools.</p>
+            <button class="large" data-target="linear">Open</button>
+          </div>
+          <div class="card" id="cardPoly">
+            <h2>Polynomial Solver</h2>
+            <p>Solve polynomials and find real & complex roots with multiple algorithms.</p>
+            <button class="large" data-target="polynomial">Open</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="linear" class="panel hidden">
+        <div class="panel-header">
+          <h2>Linear Equation Solver</h2>
+          <div>
+            <label>Variables: <input type="number" id="linearVars" min="1" value="3"></label>
+            <button id="linearGenerate">Generate</button>
+            <button id="linearSolve" class="primary">Solve</button>
+            <button id="linearExport">Export Steps</button>
+          </div>
+        </div>
+        <div id="linearForm" class="panel-body"></div>
+        <div id="linearResults" class="panel-body results"></div>
+      </section>
+
+      <section id="polynomial" class="panel hidden">
+        <div class="panel-header">
+          <h2>Polynomial Solver</h2>
+          <div>
+            <label>Degree: <input type="number" id="polyDegree" min="1" value="3"></label>
+            <button id="polyGenerate">Generate</button>
+            <button id="polySolve" class="primary">Solve</button>
+            <select id="polyAlgo"><option value="auto">Auto</option><option value="durand">Durand-Kerner</option><option value="newton">Newton-Raphson</option><option value="laguerre">Laguerre</option></select>
+            <label>Precision: <input id="polyPrecision" type="number" value="1e-8" step="1e-8"></label>
+            <button id="polyExport">Export</button>
+          </div>
+        </div>
+        <div id="polyForm" class="panel-body"></div>
+        <div id="polyResults" class="panel-body results"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer glass">
+      <small>Equation Solver Pro — Local, modern, and open.</small>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modalSettings" class="modal hidden">
+      <div class="modal-card glass">
+        <h3>Settings</h3>
+        <label><input type="checkbox" id="settingAnimations" checked> Enable animations</label>
+        <label><input type="checkbox" id="settingAutosave" checked> Save history automatically</label>
+        <label>Theme: <select id="settingTheme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <div class="modal-actions"><button id="settingsClose">Close</button></div>
+      </div>
+    </div>
+
+    <div id="modalHistory" class="modal hidden">
+      <div class="modal-card glass">
+        <h3>History</h3>
+        <div id="historyList"></div>
+        <div class="modal-actions"><button id="historyClear">Clear</button><button id="historyClose">Close</button></div>
+      </div>
+    </div>
+
+    <div id="modalAbout" class="modal hidden">
+      <div class="modal-card glass">
+        <h3>About Equation Solver Pro</h3>
+        <p>Built with pure HTML, CSS, and JavaScript. Uses math.js for matrix operations. Responsive, dark & light themes, and local history.</p>
+        <p><strong>Instructions:</strong> Choose a solver, set parameters, generate the equation input, fill coefficients and solve. Export and save results.</p>
+        <div class="modal-actions"><button id="aboutClose">Close</button></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="EquationSolver/js/app.js"></script>
+</body>
+</html>

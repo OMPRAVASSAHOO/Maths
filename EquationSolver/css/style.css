@@ -1,0 +1,50 @@
+/* Main stylesheet - glassmorphism, layout, and typography */
+:root{
+  --bg: #0f1724;
+  --card: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.04);
+  --accent: #6ee7b7;
+  --text: #e6eef6;
+  --muted: #9fb3c8;
+  --glass-border: rgba(255,255,255,0.08);
+  --radius: 14px;
+}
+*{box-sizing:border-box}
+html,body,#app{height:100%;}
+body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,#071428 0%, #0f1724 100%); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+.app{display:flex;flex-direction:column;min-height:100vh}
+.app-header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-radius:0 0 var(--radius) var(--radius);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(2,6,23,0.6);}
+.glass{background:var(--glass);border:1px solid var(--glass-border)}
+.header-actions button{margin-left:8px;background:transparent;border:none;color:var(--text);font-size:18px;padding:8px;border-radius:8px;cursor:pointer}
+.header-actions button:hover{background:rgba(255,255,255,0.03)}
+.main{flex:1;padding:28px;display:flex;flex-direction:column;gap:20px}
+.cards{display:flex;gap:20px}
+.card{flex:1;padding:24px;border-radius:12px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between}
+.card h2{margin:0 0 6px}
+.card p{margin:0;color:var(--muted)}
+.large{padding:10px 18px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#34d399);border:none;color:#07212a;font-weight:600;cursor:pointer}
+.card .large{align-self:flex-start}
+.panel{padding:16px;border-radius:12px}
+.panel.hidden{display:none}
+.panel-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-body{margin-top:12px}
+.results{white-space:pre-wrap;background:rgba(0,0,0,0.15);padding:12px;border-radius:10px;overflow:auto;max-height:460px}
+.app-footer{padding:12px 24px;text-align:center}
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(2,6,23,0.5),rgba(2,6,23,0.65));}
+.modal.hidden{display:none}
+.modal-card{width:min(920px,95%);padding:20px;border-radius:12px}
+.modal-actions{margin-top:12px;display:flex;gap:8px;justify-content:flex-end}
+button.primary{background:var(--accent);border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+input[type=number], input[type=text], select{padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text);min-width:80px}
+label{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+/* table/grid for matrix */
+.matrix-grid{display:grid;gap:6px;background:transparent}
+.matrix-grid input{width:84px;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:rgba(0,0,0,0.12);color:var(--text)}
+.step{padding:10px;border-radius:8px;margin-bottom:8px;border:1px dashed rgba(255,255,255,0.04)}
+.kv{display:flex;gap:8px;align-items:center}
+.small{font-size:13px;color:var(--muted)}
+/* animations */
+.fadeIn{animation:fadeIn .28s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* responsive hints */
+@media (max-width:900px){.cards{flex-direction:column}.matrix-grid input{width:64px}.header-actions button{font-size:16px}}
